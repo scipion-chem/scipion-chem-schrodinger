@@ -397,7 +397,7 @@ class ProtSchrodingerGlideDocking(ProtSchrodingerGrid):
                     small.setDockId(self.getObjId())
                     small.setGridId(gridId)
 
-                    small.setPoseFile(molFiles[i])
+                    small.setPoseFile(os.path.relpath(molFiles[i]))
                     small.setPoseId(i + 1)
 
                     smallList.append(small)
