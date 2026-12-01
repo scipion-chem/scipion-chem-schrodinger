@@ -63,7 +63,9 @@ class ProtGlideDockingViewer(SmallMoleculesViewer):
         '''Return a dic of the form: {receptorFile: [ligandFiles]}'''
         recDic = {}
         for mol in mols:
-            molFile, recFile = mol.getPoseFile(), mol.getProteinFile()
+            # Poses without their own receptor (Glide) use the one of the set; IFD has one per pose
+            molFile = mol.getPoseFile()
+            recFile = mol.getProteinFile() or self.protocol.getOriginalReceptorFile()
             if recFile in recDic:
                 recDic[recFile].append(molFile)
             else:
